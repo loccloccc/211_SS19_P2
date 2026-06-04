@@ -1,0 +1,38 @@
+
+Đoạn code `InsecureTokenService` tồn tại 2 lỗ hổng bảo mật nghiêm trọng:
+
+1. Hardcoded Secret Key (`HARDCODED_SECRET_KEY`)
+
+ Secret Key được ghi trực tiếp trong mã nguồn.
+ Nếu kẻ tấn công lấy được mã nguồn hoặc dò được khóa bí mật, họ có thể tự tạo JWT giả mạo với bất kỳ quyền nào, ví dụ quyền `admin`.
+ Hệ thống vẫn chấp nhận token giả mạo vì token được ký bằng đúng Secret Key.
+
+Hậu quả:
+
+ Mạo danh người dùng khác hoặc quản trị viên.
+ Truy cập trái phép vào dữ liệu và chức năng quan trọng.
+ Mất an toàn toàn bộ hệ thống xác thực.
+
+
+
+2. Access Token hết hạn quá dài (`ACCESS_TOKEN_EXPIRATION_DAYS = 30`)
+
+ Token có thời hạn tới 30 ngày.
+ Nếu token bị đánh cắp, kẻ tấn công có thể sử dụng nó trong thời gian dài mà không cần đăng nhập lại.
+
+Hậu quả:
+
+ Tăng nguy cơ chiếm đoạt tài khoản.
+ Kẻ tấn công có thể thực hiện hành vi trái phép trong suốt 30 ngày.
+ Khó phát hiện và ngăn chặn các cuộc tấn công.
+
+
+
+ Kết luận
+
+Hai lỗ hổng chính là:
+
+1. Secret Key bị hardcode, tạo điều kiện cho việc giả mạo JWT.
+2. Access Token sống quá lâu (30 ngày), làm tăng thời gian khai thác nếu token bị lộ.
+
+Khi kết hợp với nhau, kẻ tấn công có thể tạo và sử dụng token giả mạo với quyền cao trong thời gian dài, gây rủi ro rất lớn cho hệ thống.
